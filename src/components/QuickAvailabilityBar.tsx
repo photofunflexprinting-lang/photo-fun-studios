@@ -8,6 +8,7 @@ const CEREMONIES = [
   "Wedding",
   "Pre-Wedding",
   "Pellikuthuru & Haldi",
+  "Sangeet Ceremony",
   "Half-Saree",
   "Milestone",
   "Complete Wedding Package",
@@ -18,7 +19,6 @@ const CITIES = [
   "Medak",
   "Sangareddy",
   "Hyderabad",
-  "Destination",
   "Other Location",
 ] as const;
 
