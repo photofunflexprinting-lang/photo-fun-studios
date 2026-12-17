@@ -10,6 +10,8 @@ const CEREMONIES = [
   "Pellikuthuru & Haldi",
   "Half-Saree",
   "Milestone",
+  "Complete Wedding Package",
+  "Custom",
 ] as const;
 
 const CITIES = ["Medak", "Sangareddy", "Hyderabad", "Destination"] as const;
@@ -17,10 +19,16 @@ const CITIES = ["Medak", "Sangareddy", "Hyderabad", "Destination"] as const;
 export function QuickAvailabilityBar() {
   const [eventDate, setEventDate] = useState("");
   const [ceremony, setCeremony] = useState<string>(CEREMONIES[0]);
+  const [customCeremony, setCustomCeremony] = useState("");
   const [city, setCity] = useState<string>(CITIES[0]);
 
   const formattedDate = eventDate || "flexible dates";
-  const message = `Hello Photo Fun Studios, I would like to check availability for ${ceremony} photography/films in ${city} on ${formattedDate}. Please share your packages.`;
+  const selectedCeremony =
+    ceremony === "Custom"
+      ? customCeremony.trim() || "Custom Event / Package"
+      : ceremony;
+
+  const message = `Hello Photo Fun Studios, I would like to check availability for ${selectedCeremony} in ${city} on ${formattedDate}. Please share your packages.`;
 
   return (
     <div className="mt-8 rounded-2xl bg-white p-4 sm:p-5 shadow-[0_12px_36px_rgba(28,25,23,0.07)] border border-[#1C1917]/10 text-left">
@@ -93,6 +101,25 @@ export function QuickAvailabilityBar() {
           <span>Check Availability</span>
         </a>
       </div>
+
+      {ceremony === "Custom" && (
+        <div className="mt-3 pt-3 border-t border-[#1C1917]/10">
+          <label
+            htmlFor="quick-custom-ceremony"
+            className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+          >
+            Describe Your Custom Ceremony / Package
+          </label>
+          <input
+            id="quick-custom-ceremony"
+            type="text"
+            value={customCeremony}
+            onChange={(e) => setCustomCeremony(e.target.value)}
+            placeholder="e.g., Engagement + Reception, Maternity Shoot, or Multi-Day Custom Package"
+            className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8A8075] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+          />
+        </div>
+      )}
     </div>
   );
 }

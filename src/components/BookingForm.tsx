@@ -249,8 +249,11 @@ export function BookingForm({ preselectedService = "" }: BookingFormProps) {
                 {s.title}
               </option>
             ))}
-            <option value="Full Wedding Package (Photo + Film)">
-              Full Wedding Package (Photo + Film)
+            <option value="Complete Wedding Package (Photo + Film)">
+              Complete Wedding Package (Photo + Film)
+            </option>
+            <option value="Custom Package / Event">
+              Custom Package / Event
             </option>
           </select>
         </div>
