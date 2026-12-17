@@ -14,21 +14,34 @@ const CEREMONIES = [
   "Custom",
 ] as const;
 
-const CITIES = ["Medak", "Sangareddy", "Hyderabad", "Destination"] as const;
+const CITIES = [
+  "Medak",
+  "Sangareddy",
+  "Hyderabad",
+  "Destination",
+  "Other Location",
+] as const;
 
 export function QuickAvailabilityBar() {
   const [eventDate, setEventDate] = useState("");
   const [ceremony, setCeremony] = useState<string>(CEREMONIES[0]);
   const [customCeremony, setCustomCeremony] = useState("");
   const [city, setCity] = useState<string>(CITIES[0]);
+  const [customCity, setCustomCity] = useState("");
 
   const formattedDate = eventDate || "flexible dates";
   const selectedCeremony =
     ceremony === "Custom"
       ? customCeremony.trim() || "Custom Event / Package"
       : ceremony;
+  const selectedCity =
+    city === "Other Location"
+      ? customCity.trim() || "Other Location"
+      : city;
 
-  const message = `Hello Photo Fun Studios, I would like to check availability for ${selectedCeremony} in ${city} on ${formattedDate}. Please share your packages.`;
+  const message = `Hello Photo Fun Studios, I would like to check availability for ${selectedCeremony} in ${selectedCity} on ${formattedDate}. Please share your packages.`;
+
+  const showExtraFields = ceremony === "Custom" || city === "Other Location";
 
   return (
     <div className="mt-8 rounded-2xl bg-white p-4 sm:p-5 shadow-[0_12px_36px_rgba(28,25,23,0.07)] border border-[#1C1917]/10 text-left">
@@ -102,22 +115,51 @@ export function QuickAvailabilityBar() {
         </a>
       </div>
 
-      {ceremony === "Custom" && (
-        <div className="mt-3 pt-3 border-t border-[#1C1917]/10">
-          <label
-            htmlFor="quick-custom-ceremony"
-            className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
-          >
-            Describe Your Custom Ceremony / Package
-          </label>
-          <input
-            id="quick-custom-ceremony"
-            type="text"
-            value={customCeremony}
-            onChange={(e) => setCustomCeremony(e.target.value)}
-            placeholder="e.g., Engagement + Reception, Maternity Shoot, or Multi-Day Custom Package"
-            className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8A8075] focus:border-[#9A7642] focus:bg-white focus:outline-none"
-          />
+      {showExtraFields && (
+        <div
+          className={`mt-3 pt-3 border-t border-[#1C1917]/10 grid grid-cols-1 gap-3 ${
+            ceremony === "Custom" && city === "Other Location"
+              ? "sm:grid-cols-2"
+              : ""
+          }`}
+        >
+          {ceremony === "Custom" && (
+            <div>
+              <label
+                htmlFor="quick-custom-ceremony"
+                className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+              >
+                Describe Your Custom Ceremony / Package
+              </label>
+              <input
+                id="quick-custom-ceremony"
+                type="text"
+                value={customCeremony}
+                onChange={(e) => setCustomCeremony(e.target.value)}
+                placeholder="e.g., Engagement + Reception, Maternity Shoot"
+                className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8A8075] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+              />
+            </div>
+          )}
+
+          {city === "Other Location" && (
+            <div>
+              <label
+                htmlFor="quick-custom-city"
+                className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+              >
+                Enter Your City / Venue Location
+              </label>
+              <input
+                id="quick-custom-city"
+                type="text"
+                value={customCity}
+                onChange={(e) => setCustomCity(e.target.value)}
+                placeholder="e.g., Siddipet, Nizamabad, Warangal, Karimnagar"
+                className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8A8075] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+              />
+            </div>
+          )}
         </div>
       )}
     </div>
