@@ -2,31 +2,44 @@ export interface FilmItem {
   id: string;
   title: string;
   category: "Wedding Highlight" | "Pre-Wedding Film" | "Milestone Film";
-  coupleOrSubject: string;
   location: string;
-  youtubeId: string;
-  youtubeUrl: string;
+  youtubeId?: string;
+  youtubeUrl?: string;
+  instagramUrl?: string;
   description: string;
-  customThumbnail?: string;
+  customThumbnail: string;
   featured?: boolean;
 }
 
 /**
  * Add new wedding highlights or pre-wedding films by appending items below.
- * Provide the YouTube video ID (e.g. "SqQeqmVttxI") and full URL.
+ * Provide `youtubeId` (e.g. "SqQeqmVttxI") and `youtubeUrl` to enable instant
+ * YouTube playback inside the Cinema Video Modal.
  */
 export const filmsData: FilmItem[] = [
+  {
+    id: "featured-wedding-highlight",
+    title: "Featured Wedding Highlight / Teaser",
+    category: "Wedding Highlight",
+    location: "Medak & Hyderabad, Telangana",
+    instagramUrl:
+      "https://www.instagram.com/photo_fun_studios?evlk=YXhmeXZ5MTdvdW5i&utm_source=qr",
+    description:
+      "Intimate vows, joyful rituals, and soulful motion graded with warm cinema-grade colour across Telugu weddings and grand receptions.",
+    customThumbnail: "/images/portfolio/t-6.webp",
+    featured: true,
+  },
   {
     id: "viha-pre-birthday",
     title: "Viha Pre-Birthday Film",
     category: "Milestone Film",
-    coupleOrSubject: "Viha",
     location: "Telangana",
     youtubeId: "SqQeqmVttxI",
     youtubeUrl: "https://youtu.be/SqQeqmVttxI?si=ezLqgU3MVXbc1jKW",
     description:
       "A warm, joyful cinematic milestone film capturing playful childhood moments with natural lighting and gentle storytelling.",
-    featured: true,
+    customThumbnail: "https://i.ytimg.com/vi/SqQeqmVttxI/hqdefault.jpg",
+    featured: false,
   },
 ];
 

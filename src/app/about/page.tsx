@@ -58,6 +58,10 @@ export default function AboutPage() {
                 <img
                   src="/images/portfolio/mon-5.webp"
                   alt="Couple portrait above river canyon by Photo Fun Studios"
+                  width={1800}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover"
                 />
               </div>

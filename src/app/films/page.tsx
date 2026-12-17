@@ -32,12 +32,19 @@ export default function FilmsPage() {
         </div>
       </section>
 
-      {/* Featured YouTube Films */}
+      {/* Featured Films */}
       <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 space-y-12">
-          {filmsData.map((film) => (
-            <FilmPlayerCard key={film.id} film={film} large />
-          ))}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {filmsData[0] && (
+            <div className="lg:col-span-7">
+              <FilmPlayerCard film={filmsData[0]} large />
+            </div>
+          )}
+          {filmsData[1] && (
+            <div className="lg:col-span-5">
+              <FilmPlayerCard film={filmsData[1]} />
+            </div>
+          )}
         </div>
       </section>
 

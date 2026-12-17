@@ -87,7 +87,7 @@ export function BrandLogo({
               isLight ? "text-[#B8AFA2]" : "text-[#6E655B]"
             }`}
           >
-            Memories of Love &bull; Est. Asif
+            Memories of Love &bull; Est. 2012 &bull; Led by Asif
           </span>
         ) : (
           <span

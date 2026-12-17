@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Wedding Photography & Cinematography Services",
   description:
-    "Explore Candid Photography, Traditional Wedding Photography, Pre-Wedding Photography, Cinematic Wedding Films, and Wedding Cinematography across Medak, Sangareddy, and Hyderabad.",
+    "Explore Candid Photography, Traditional Wedding Photography, Pre-Wedding Photography, Cinematic Wedding Films & Highlights, and Half-Saree & Milestone Events across Medak, Sangareddy, and Hyderabad.",
 };
 
 export default function ServicesPage() {
@@ -51,12 +51,15 @@ export default function ServicesPage() {
                       reverse ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <div className="overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(28,25,23,0.1)] bg-[#EAE2D6]">
+                    <div className="group overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(28,25,23,0.1)] bg-[#EAE2D6]">
                       <img
                         src={service.image}
                         alt={service.imageAlt}
+                        width={service.width}
+                        height={service.height}
                         loading={idx < 2 ? "eager" : "lazy"}
-                        className="w-full h-auto object-cover"
+                        decoding="async"
+                        className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                     </div>
                   </div>

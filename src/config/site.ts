@@ -41,7 +41,7 @@ export const siteConfig = {
     philosophy:
       "My photography combines creative storytelling, natural skin tones, elegant compositions, and cinematic aesthetics to capture genuine emotions and timeless moments.",
     vision:
-      "With a keen eye for detail and a passion for visual storytelling, I strive to deliver a personalized, premium photography experience that reflects every couple's unique love story.",
+      "With a keen eye for detail and a passion for visual storytelling, I strive to deliver a personalised, premium photography experience that reflects every couple's unique love story.",
   },
 
   social: {

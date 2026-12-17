@@ -1,0 +1,98 @@
+"use client";
+
+import React, { useState } from "react";
+import { MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "@/config/site";
+
+const CEREMONIES = [
+  "Wedding",
+  "Pre-Wedding",
+  "Pellikuthuru & Haldi",
+  "Half-Saree",
+  "Milestone",
+] as const;
+
+const CITIES = ["Medak", "Sangareddy", "Hyderabad", "Destination"] as const;
+
+export function QuickAvailabilityBar() {
+  const [eventDate, setEventDate] = useState("");
+  const [ceremony, setCeremony] = useState<string>(CEREMONIES[0]);
+  const [city, setCity] = useState<string>(CITIES[0]);
+
+  const formattedDate = eventDate || "flexible dates";
+  const message = `Hello Photo Fun Studios, I would like to check availability for ${ceremony} photography/films in ${city} on ${formattedDate}. Please share your packages.`;
+
+  return (
+    <div className="mt-8 rounded-2xl bg-white p-4 sm:p-5 shadow-[0_12px_36px_rgba(28,25,23,0.07)] border border-[#1C1917]/10 text-left">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <div>
+          <label
+            htmlFor="quick-event-date"
+            className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+          >
+            Event Date
+          </label>
+          <input
+            id="quick-event-date"
+            type="date"
+            value={eventDate}
+            onChange={(e) => setEventDate(e.target.value)}
+            className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="quick-ceremony"
+            className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+          >
+            Ceremony Type
+          </label>
+          <select
+            id="quick-ceremony"
+            value={ceremony}
+            onChange={(e) => setCeremony(e.target.value)}
+            className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+          >
+            {CEREMONIES.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="quick-city"
+            className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#575049] mb-1.5"
+          >
+            City
+          </label>
+          <select
+            id="quick-city"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="w-full rounded-lg border border-[#1C1917]/15 bg-[#FAF7F2]/70 px-3.5 py-2.5 text-sm text-[#1C1917] focus:border-[#9A7642] focus:bg-white focus:outline-none"
+          >
+            {CITIES.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <a
+          href={buildWhatsAppUrl(message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-[#0E0D0C] hover:bg-[#22c55e] transition-colors"
+        >
+          <MessageCircle className="h-4 w-4 shrink-0" />
+          <span>Check Availability</span>
+        </a>
+      </div>
+    </div>
+  );
+}

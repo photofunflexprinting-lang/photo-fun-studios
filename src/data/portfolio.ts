@@ -304,8 +304,8 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     alt: "Couple standing arm-in-arm in carved sandstone corridor",
     src: "/images/portfolio/t-1.webp",
     thumb: "/images/portfolio/thumbs/t-1.webp",
-    width: 1200,
-    height: 1800,
+    width: 1800,
+    height: 1200,
   },
   {
     id: "t-2",
@@ -330,8 +330,8 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     alt: "Couple standing in perspective along ancient stone temple corridor",
     src: "/images/portfolio/t-3.webp",
     thumb: "/images/portfolio/thumbs/t-3.webp",
-    width: 1200,
-    height: 1800,
+    width: 1800,
+    height: 1200,
   },
   {
     id: "t-5",

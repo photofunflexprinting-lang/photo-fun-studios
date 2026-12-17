@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, MapPin, Expand } from "lucide-react";
 import {
@@ -23,6 +23,7 @@ export function PortfolioGallery({
   const [activeCategory, setActiveCategory] =
     useState<PortfolioCategory>(initialCategory);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const availableCategories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -91,7 +92,7 @@ export function PortfolioGallery({
                   setActiveCategory(category);
                   setLightboxIndex(null);
                 }}
-                className={`rounded-full px-5 py-2.5 text-xs tracking-[0.16em] uppercase transition-all duration-200 border ${
+                className={`rounded-full px-5 py-2.5 text-xs tracking-[0.16em] uppercase transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border ${
                   selected
                     ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917] shadow-sm"
                     : "bg-transparent text-[#575049] border-[#1C1917]/15 hover:border-[#9A7642] hover:text-[#1C1917]"
@@ -107,11 +108,7 @@ export function PortfolioGallery({
       {/* Masonry Columns Layout */}
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
         {filteredPhotos.map((photo, index) => (
-          <motion.figure
-            layout
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: Math.min(index * 0.03, 0.25) }}
+          <figure
             key={photo.id}
             className="break-inside-avoid group relative overflow-hidden rounded-xl bg-[#EAE2D6] shadow-[0_10px_30px_rgba(28,25,23,0.06)]"
           >
@@ -129,7 +126,7 @@ export function PortfolioGallery({
                   height={photo.height}
                   loading={index < 4 ? "eager" : "lazy"}
                   decoding="async"
-                  className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0C]/80 via-[#0E0D0C]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-5">
                   <div className="flex justify-end">
@@ -151,23 +148,35 @@ export function PortfolioGallery({
                 </div>
               </div>
             </button>
-          </motion.figure>
+          </figure>
         ))}
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal with Keyboard & Touch Swipe Support */}
       <AnimatePresence>
         {activePhoto && lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 bg-[#0E0D0C]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.title}
             onClick={() => setLightboxIndex(null)}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const diff = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+              if (Math.abs(diff) > 48) {
+                if (diff > 0) goPrev();
+                else goNext();
+              }
+              touchStartX.current = null;
+            }}
           >
             {/* Top Bar */}
             <div
@@ -206,7 +215,7 @@ export function PortfolioGallery({
                 key={activePhoto.id}
                 initial={{ opacity: 0.4, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 src={activePhoto.src}
                 alt={activePhoto.alt}
                 className="max-h-[76vh] max-w-[90vw] w-auto h-auto object-contain rounded-lg shadow-2xl"

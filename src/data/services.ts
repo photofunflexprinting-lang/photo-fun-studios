@@ -6,6 +6,8 @@ export interface ServiceItem {
   highlights: string[];
   image: string;
   imageAlt: string;
+  width: number;
+  height: number;
   featuredOnHome: boolean;
 }
 
@@ -17,12 +19,14 @@ export const servicesData: ServiceItem[] = [
     description:
       "Natural, unobtrusive storytelling that captures raw laughter, emotional tears, stolen glances, and spontaneous celebration moments with true-to-life skin tones.",
     highlights: [
-      "Natural skin tones & editorial color grading",
+      "Natural skin tones & editorial colour grading",
       "Unposed storytelling from getting ready to reception",
       "Artistic framing of family reactions & rituals",
     ],
     image: "/images/portfolio/mor-3.webp",
     imageAlt: "Intimate lakeside couple candid portrait by Photo Fun Studios",
+    width: 1200,
+    height: 1800,
     featuredOnHome: true,
   },
   {
@@ -36,8 +40,10 @@ export const servicesData: ServiceItem[] = [
       "Crisp lighting for mandap, silk sarees & jewellery",
       "Dedicated family & guest portrait coverage",
     ],
-    image: "/images/portfolio/t-9.webp",
-    imageAlt: "Couple holding hands before a heritage stone temple gopuram at sunset",
+    image: "/images/portfolio/t-8.webp",
+    imageAlt: "Traditional ethnic couple portrait framed against heritage stone temple tower",
+    width: 1200,
+    height: 1800,
     featuredOnHome: true,
   },
   {
@@ -51,53 +57,44 @@ export const servicesData: ServiceItem[] = [
       "Guided natural posing for effortless elegance",
       "High-resolution fine-art frames & album spreads",
     ],
-    image: "/images/portfolio/mon-3.webp",
-    imageAlt: "Dramatic cliffside red gown pre-wedding portrait by Photo Fun Studios",
+    image: "/images/portfolio/mon-2.webp",
+    imageAlt: "Wide dramatic cliffside crimson gown pre-wedding portrait by Photo Fun Studios",
+    width: 1800,
+    height: 1200,
     featuredOnHome: true,
   },
   {
-    id: "cinematic-wedding-films",
-    title: "Cinematic Wedding Films",
-    subtitle: "Emotional Highlight Reels & Storytelling",
+    id: "cinematic-wedding-films-highlights",
+    title: "Cinematic Wedding Films & Highlights",
+    subtitle: "Multi-Camera Storytelling & Expressive Edits",
     description:
-      "Film-inspired wedding highlights woven with authentic vows, ambient ceremony sound, soulful music, and expressive pacing you will re-watch for decades.",
+      "Film-inspired wedding highlights and full-length cinematography woven with authentic vows, ambient ceremony sound, soulful music, and cinematic colour grading.",
     highlights: [
-      "Story-driven wedding highlight films & teasers",
-      "Cinematic color grading & balanced audio",
+      "Multi-camera ritual, reception & teaser coverage",
+      "Stabilised gimbal motion & cinematic colour grading",
       "Shareable vertical reels & 4K master deliverables",
     ],
-    image: "/images/portfolio/t-6.webp",
-    imageAlt: "Heritage temple couple embrace for cinematic wedding storytelling",
+    image: "/images/portfolio/mor-7.webp",
+    imageAlt: "Twilight lakeside couple reflection captured for cinematic wedding storytelling",
+    width: 1800,
+    height: 1200,
     featuredOnHome: true,
   },
   {
-    id: "wedding-cinematography",
-    title: "Wedding Cinematography",
-    subtitle: "Multi-Camera Coverage & Grand Visuals",
+    id: "half-saree-pellikuthuru-milestones",
+    title: "Half-Saree, Pellikuthuru & Milestone Events",
+    subtitle: "Family Celebrations, Portraits & Milestones",
     description:
-      "Full-scale wedding cinematography combining stabilized motion, dramatic architectural framing, and multi-angle ceremony capture across Hyderabad, Sangareddy, and Medak.",
+      "Vibrant, heartfelt photography for Half-Saree ceremonies, Pellikuthuru & Haldi rituals, engagement portraits, maternity sessions, and children's milestone celebrations.",
     highlights: [
-      "Multi-camera ritual & reception coverage",
-      "Stabilized gimbal movement & dramatic lighting",
-      "Full-length feature edits plus highlight cuts",
-    ],
-    image: "/images/portfolio/mor-8.webp",
-    imageAlt: "Joyful sunset lakeside piggyback moment captured by Photo Fun Studios",
-    featuredOnHome: true,
-  },
-  {
-    id: "portraits-and-ceremonies",
-    title: "Portraits & Family Milestones",
-    subtitle: "Couple Portraits, Ceremonies & Family Milestones",
-    description:
-      "Beyond weddings, Photo Fun Studios captures Half-Saree ceremonies, Haldi celebrations, editorial couple portraits, maternity sessions, and children's milestone shoots.",
-    highlights: [
-      "Half-Saree, Engagement & Haldi celebrations",
+      "Half-Saree, Pellikuthuru & Haldi ceremony coverage",
       "Maternity, Baby & Kids Pre-Birthday shoots",
-      "Editorial & model portrait sessions",
+      "Editorial couple & family portrait sessions",
     ],
-    image: "/images/portfolio/t-8.webp",
-    imageAlt: "Traditional ethnic couple portrait framed against stone temple tower",
-    featuredOnHome: false,
+    image: "/images/portfolio/t-7.webp",
+    imageAlt: "Warm seated traditional celebration portrait by Photo Fun Studios",
+    width: 1200,
+    height: 1800,
+    featuredOnHome: true,
   },
 ];

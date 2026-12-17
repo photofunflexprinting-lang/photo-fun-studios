@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -73,11 +74,12 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["PhotographyBusiness", "LocalBusiness"],
     name: siteConfig.brandName,
     description: siteConfig.description,
     url: siteConfig.siteUrl,
-    telephone: "+918501988249",
+    image: `${siteConfig.siteUrl.replace(/\/$/, "")}/images/portfolio/mon-3.webp`,
+    telephone: "+91 85019 88249",
     email: siteConfig.contact.email,
     founder: {
       "@type": "Person",
@@ -101,6 +103,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <ScrollProgressBar />
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
